@@ -1,0 +1,2917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nirbhava Sawant | Product Designer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* --------------------------------------------------
+       1. GLOBAL CANVAS & CRISP GRID PALETTE
+       -------------------------------------------------- */
+    :root {
+      --bg-canvas: #F4F1EE;
+      --text-main: #232220;
+      --text-muted: #7A7772;
+      --accent-orange: #E05A47;
+      --accent-green: #2E5A44;
+      --footer-bg: #1E1A17;
+      --footer-surface: #28231F;
+      --footer-border: rgba(244, 241, 238, 0.12);
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-handwritten: 'Caveat', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-canvas);
+      text-rendering: optimizeLegibility;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: clip;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    svg { shape-rendering: geometricPrecision; }
+
+    /* Fixed Grid Background Canvas */
+    #hero-grid-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none !important;
+      z-index: 1;
+    }
+
+    /* Opening Signature Overlay */
+    .opening-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .signature-stroke {
+      font-family: var(--font-handwritten);
+      font-size: 5rem;
+      color: var(--accent-orange);
+      opacity: 0;
+      animation: drawSignature 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+    }
+
+    @keyframes drawSignature {
+      0% { opacity: 0; transform: translateY(-10px) scale(0.9) rotate(-4deg); }
+      50% { opacity: 1; transform: translateY(0) scale(1.05) rotate(-4deg); }
+      100% { opacity: 0; transform: translateY(-20px) scale(1) rotate(-4deg); }
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* --------------------------------------------------
+       2. HEADER NAVIGATION WITH HAND-DRAWN HOVER DOODLES
+       -------------------------------------------------- */
+    header {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      z-index: 40;
+      position: relative;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards 1s;
+    }
+
+    .brand-logo {
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--accent-orange);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 2.2rem;
+      background: #FFFFFF;
+      padding: 0.65rem 2.4rem;
+      border-radius: 40px;
+      border: 1px solid #EAE5DC;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      overflow: visible;
+    }
+
+    nav a.nav-link {
+      position: relative;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.25rem 0.35rem;
+      transition: color 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    nav a.nav-link:hover,
+    nav a.nav-link.active-nav {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .nav-doodle {
+      position: absolute;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 5;
+      opacity: 0;
+      transform: scale(0.94);
+      transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .nav-doodle path,
+    .nav-doodle circle,
+    .nav-doodle line {
+      fill: none;
+      stroke: var(--accent-orange);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    nav a.nav-link:hover .nav-doodle {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    nav a.nav-link:hover .nav-doodle path,
+    nav a.nav-link:hover .nav-doodle circle,
+    nav a.nav-link:hover .nav-doodle line {
+      stroke-dashoffset: 0;
+    }
+
+    .doodle-work { width: 112px; height: 58px; top: -22px; left: -34px; }
+    .doodle-resume { width: 116px; height: 56px; top: -20px; left: -26px; }
+    .doodle-about { width: 108px; height: 56px; top: -20px; left: -28px; }
+    .doodle-contact { width: 124px; height: 58px; top: -20px; left: -24px; }
+
+    /* Page View Switching */
+    .page-view {
+      display: none;
+      position: relative;
+      z-index: 10;
+    }
+
+    .page-view.active-view {
+      display: block;
+      animation: viewFadeIn 0.35s ease;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --------------------------------------------------
+       3. HERO LAYOUT GRID
+       -------------------------------------------------- */
+    .hero-container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 1rem auto 0 auto;
+      padding: 0 1.5rem 6rem 1.5rem;
+      display: grid;
+      grid-template-columns: 310px 340px 310px;
+      justify-content: center;
+      align-items: center;
+      gap: 3.2rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards 1.4s;
+    }
+
+    .col-left { align-items: flex-end; }
+    .col-right { align-items: flex-start; }
+
+    .col-center {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      opacity: 0;
+      animation:
+        dropAndBounce 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 1s,
+        swingPendulum 5.5s ease-in-out infinite 2.2s;
+      transform-origin: top center;
+    }
+
+    @keyframes dropAndBounce {
+      0% { opacity: 0; transform: translateY(-100vh) rotate(0deg); }
+      70% { opacity: 1; transform: translateY(15px) rotate(3deg); }
+      85% { transform: translateY(-8px) rotate(-2deg); }
+      100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+    }
+
+    @keyframes swingPendulum {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(2.2deg); }
+      50% { transform: rotate(-1.8deg); }
+      75% { transform: rotate(1.4deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .id-card-wrapper {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lanyard-strap {
+      width: 22px;
+      height: 120px;
+      background: repeating-linear-gradient(0deg, #2B2A28, #2B2A28 6px, #3D3B38 6px, #3D3B38 12px);
+      margin-top: -120px;
+      border-radius: 3px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+
+    .lanyard-clip {
+      width: 36px;
+      height: 24px;
+      background: linear-gradient(135deg, #CCCCCC, #888888, #EFEFEF);
+      border-radius: 6px;
+      margin-top: -6px;
+      margin-bottom: -10px;
+      z-index: 3;
+    }
+
+    .center-id-badge {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 12px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+      border: 1px solid #EAE5DC;
+      z-index: 1;
+    }
+
+    .id-photo-frame {
+      width: 100%;
+      height: 380px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #EFECE6;
+    }
+
+    .id-photo-frame video, .id-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .id-card-details { text-align: center; padding: 1.1rem 0.5rem 0.5rem 0.5rem; }
+    .id-card-details h1 { font-family: var(--font-handwritten); font-size: 3rem; color: var(--accent-orange); line-height: 1; }
+    .id-card-details .title { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin: 0.35rem 0; }
+    .id-card-details p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+
+    .card-focused {
+      background: #FFFFFF;
+      border: 1px solid #EAE5DC;
+      border-left: 10px solid var(--accent-orange);
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+      width: 100%;
+      min-height: 220px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+      transform: rotate(-3deg);
+      transition: transform 0.3s ease;
+    }
+
+    .card-focused:hover { transform: rotate(0deg) scale(1.02); }
+    .card-label { font-family: var(--font-handwritten); font-size: 1.45rem; color: var(--accent-orange); margin-bottom: 0.8rem; }
+
+    .card-focused ul { list-style: none; }
+    .card-focused li {
+      font-size: 0.84rem;
+      color: var(--text-main);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      line-height: 1.35;
+    }
+    .card-focused li::before { content: "✍"; color: var(--accent-orange); flex-shrink: 0; }
+
+    .card-folders {
+      background: #FFFFFF;
+      border: 1px solid #EAE5DC;
+      border-radius: 16px;
+      padding: 1.25rem 1rem;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+      transform: rotate(2deg);
+      transition: transform 0.3s ease;
+    }
+
+    .card-folders:hover { transform: rotate(0deg) scale(1.02); }
+    .folders-section-title { font-family: var(--font-handwritten); font-size: 1.3rem; color: var(--text-muted); margin-bottom: 0.6rem; text-align: center; }
+
+    .window-header { display: flex; gap: 5px; margin-bottom: 0.75rem; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-red { background: #FF5F56; } .dot-yellow { background: #FFBD2E; } .dot-green { background: #27C93F; }
+
+    .folders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; text-align: center; }
+    .folder-item { background: #F8F5EF; border-radius: 10px; padding: 0.6rem 0.2rem; font-size: 0.68rem; font-weight: 600; }
+
+    .card-stamp {
+      background: var(--accent-green);
+      color: #FFFFFF;
+      padding: 1rem;
+      border-radius: 16px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+      border: 2px dashed rgba(255,255,255,0.35);
+      transform: rotate(3deg);
+      transition: transform 0.3s ease;
+    }
+
+    .card-stamp:hover { transform: rotate(0deg) scale(1.02); }
+    .stamp-artwork-frame { width: 100%; height: 130px; border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; }
+    .stamp-artwork-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .stamp-details { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(255,255,255,0.25); padding-top: 0.5rem; }
+    .stamp-label { font-size: 0.72rem; opacity: 0.85; text-transform: uppercase; }
+    .stamp-val { font-size: 1.1rem; font-weight: 800; }
+
+    .card-experience {
+      background: #FFFFFF;
+      border: 1px solid #EAE5DC;
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+      width: 100%;
+      min-height: 180px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+      transform: rotate(-2deg);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .card-experience:hover { transform: rotate(0deg) scale(1.02); }
+    .paperclip-icon { position: absolute; top: -12px; right: 20px; width: 14px; height: 32px; border: 2px solid #888; border-radius: 8px; }
+    .card-experience .exp-badge { font-size: 1.6rem; font-weight: 900; color: var(--accent-orange); margin-bottom: 0.4rem; }
+    .card-experience p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
+
+    /* --------------------------------------------------
+       4. STEPPED MASKED PURE BLACK CANVAS SECTION
+       -------------------------------------------------- */
+    .stepped-black-section {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+      background-color: transparent;
+      overflow: hidden;
+      z-index: 15;
+    }
+
+    .stepped-black-mask-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background-color: #202020;
+      clip-path: polygon(
+        35% 25%, 65% 25%, 
+        65% 35%, 82% 35%, 
+        82% 48%, 95% 48%, 
+        95% 100%, 5% 100%, 
+        5% 48%, 18% 48%, 
+        18% 35%, 35% 35%
+      );
+      will-change: clip-path;
+      backface-visibility: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    #dark-grid-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .portfolio-content-viewport {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1200px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+      padding: 0 2rem;
+    }
+
+    .interactive-scroll-text {
+      font-size: clamp(38px, 5.5vw, 84px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      text-align: center;
+      max-width: 980px;
+      color: #5A5A5A;
+      user-select: none;
+      margin-top: -40px;
+      position: relative;
+      pointer-events: none;
+    }
+
+    .interactive-scroll-text .line { display: block; white-space: nowrap; }
+    .interactive-scroll-text .char { display: inline-block; color: #5A5A5A; transition: color 0.1s ease; position: relative; }
+    .interactive-scroll-text .char.on { color: #FFFFFF; }
+
+    .sticker-object { position: absolute; z-index: 6; pointer-events: auto; will-change: transform; }
+    .sticker-figma { top: 30%; left: 8%; width: clamp(50px, 6vw, 75px); }
+    .sticker-pixel-robot { top: 22%; right: 10%; width: clamp(70px, 8vw, 110px); }
+
+    /* --------------------------------------------------
+       5. WORKSPACE SECTION (PROJECTS)
+       -------------------------------------------------- */
+    .workspace-section {
+      width: 100%;
+      padding: 5rem 1.5rem 3.5rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 25;
+      background-color: transparent;
+    }
+
+    .macos-window {
+      width: 100%;
+      max-width: 1180px;
+      background: #FAF8F5;
+      border-radius: 16px;
+      border: 1px solid #E2DDD5;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.1);
+      display: flex;
+      min-height: 640px;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.92) translateY(36px);
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s ease;
+    }
+
+    .macos-window.opened { opacity: 1; transform: scale(1) translateY(0); }
+    .macos-sidebar { width: 230px; background: #EFECE6; border-right: 1px solid #E2DDD5; padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 1.5rem; flex-shrink: 0; }
+    .window-controls { display: flex; gap: 8px; }
+    .control-dot { width: 11px; height: 11px; border-radius: 50%; cursor: pointer; }
+    .close-dot { background: #FF5F56; } .min-dot { background: #FFBD2E; } .max-dot { background: #27C93F; }
+
+    .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .sidebar-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.8rem; border-radius: 8px; font-size: 0.88rem; font-weight: 600; color: #4A4845; cursor: pointer; }
+    .sidebar-item:hover, .sidebar-item.active { background: #E2DDD5; color: #1A1A1A; }
+    .sidebar-svg-icon { width: 16px; height: 16px; fill: currentColor; }
+
+    .macos-main { flex: 1; display: flex; flex-direction: column; }
+    .macos-topbar { height: 48px; border-bottom: 1px solid #E2DDD5; display: flex; align-items: center; padding: 0 1.5rem; background: #F3F0EA; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+    .content-viewport { padding: 2rem; flex: 1; overflow-y: auto; }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+    .project-card {
+      background: #F8F5EF;
+      border-radius: 14px;
+      border: 1px solid #EAE5DC;
+      position: relative;
+      height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 165px;
+      overflow: hidden;
+      background: #EFECE6;
+      border-bottom: 1px solid #EAE5DC;
+      flex-shrink: 0;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-content {
+      padding: 1rem 1.35rem 1.15rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+      background: #F8F5EF;
+    }
+
+    .project-content h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #1A1A1A;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .project-content p {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #7A7772;
+    }
+
+    .project-card.coming-soon {
+      justify-content: center;
+      align-items: center;
+      padding: 1.8rem;
+    }
+
+    .coming-soon-content {
+      text-align: center;
+    }
+
+    .coming-soon-content h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #1A1A1A;
+    }
+
+    .project-brand-title { font-size: 1.6rem; font-weight: 800; color: #1A1A1A; }
+    .project-brand-subtitle { font-size: 0.85rem; color: #7A7772; margin-top: 0.2rem; }
+    .project-card-footer { font-size: 0.78rem; color: #A09D98; font-weight: 600; }
+
+    .project-hover-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      transform: scale(1.05);
+    }
+
+    .project-hover-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease;
+    }
+
+    .view-project-pill {
+      background: #FFF;
+      color: #1A1A1A;
+      padding: 0.6rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      transform: translateY(6px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+    .project-card:hover .project-image img { transform: scale(1.05); }
+    .project-card:hover .project-hover-image { opacity: 1; transform: scale(1); }
+    .project-card:hover .project-hover-overlay { opacity: 1; }
+    .project-card:hover .view-project-pill { transform: translateY(0); }
+
+    /* --------------------------------------------------
+       6. SOME NOTES SECTION (TAPED SPIRAL NOTEPADS)
+       -------------------------------------------------- */
+    .notes-section {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 6.5rem 1.5rem;
+      position: relative;
+      z-index: 25;
+    }
+
+    .notes-header { text-align: center; margin-bottom: 4rem; }
+
+    .notes-title {
+      font-family: var(--font-main);
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .notes-subtitle {
+      font-family: var(--font-handwritten);
+      font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+      font-weight: 700;
+      color: var(--accent-orange);
+      margin-top: -0.15rem;
+      display: block;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.6rem;
+      align-items: start;
+    }
+
+    .note-column { display: flex; flex-direction: column; align-items: center; }
+
+    .notepad-card {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 4px;
+      box-shadow: 0 14px 32px rgba(35, 34, 32, 0.08), 0 2px 6px rgba(35, 34, 32, 0.04);
+      display: flex;
+      border: 1px solid rgba(35, 34, 32, 0.08);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    }
+
+    .note-column:nth-child(1) .notepad-card { background-color: #FAF4E4; transform: rotate(-1.5deg); }
+    .note-column:nth-child(2) .notepad-card { background-color: #F4F2ED; transform: rotate(0.8deg); }
+    .note-column:nth-child(3) .notepad-card { background-color: #FCEEEB; transform: rotate(-1deg); }
+
+    .note-column:hover .notepad-card {
+      transform: rotate(0deg) translateY(-6px);
+      box-shadow: 0 22px 44px rgba(35, 34, 32, 0.12);
+    }
+
+    .notepad-tape {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 108px;
+      height: 28px;
+      background: rgba(232, 222, 198, 0.88);
+      border-left: 2px dotted rgba(160, 148, 120, 0.45);
+      border-right: 2px dotted rgba(160, 148, 120, 0.45);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .note-column:nth-child(2) .notepad-tape { transform: translateX(-50%) rotate(1.8deg); background: rgba(226, 220, 206, 0.9); }
+    .note-column:nth-child(3) .notepad-tape { transform: translateX(-50%) rotate(-2deg); background: rgba(236, 219, 202, 0.88); }
+
+    .notepad-spine {
+      width: 24px;
+      height: 100%;
+      border-radius: 4px 0 0 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      padding: 1rem 0;
+      flex-shrink: 0;
+    }
+
+    .spine-amber { background-color: #E5B95C; }
+    .spine-green { background-color: var(--accent-green); }
+    .spine-orange { background-color: var(--accent-orange); }
+
+    .binder-hole {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--bg-canvas);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+
+    .notepad-body {
+      flex: 1;
+      padding: 1.75rem 1.35rem 1.35rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(35, 34, 32, 0.06) 28px
+      );
+      background-position: 0 1.4rem;
+    }
+
+    .note-headline {
+      font-family: var(--font-handwritten);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .note-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+      font-family: var(--font-main);
+      font-size: 0.85rem;
+      line-height: 1.62;
+      color: #4A4845;
+    }
+
+    .note-scroll-area::-webkit-scrollbar { width: 5px; }
+    .note-scroll-area::-webkit-scrollbar-track { background: rgba(35, 34, 32, 0.04); border-radius: 4px; }
+    .note-scroll-area::-webkit-scrollbar-thumb { background: rgba(35, 34, 32, 0.22); border-radius: 4px; }
+    .note-scroll-area::-webkit-scrollbar-thumb:hover { background: var(--accent-orange); }
+
+    .note-author-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 1.15rem;
+      padding: 0 0.25rem;
+    }
+
+    .note-author-name { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-main); }
+    .note-author-role { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); margin-top: 0.15rem; }
+
+    .note-linkedin-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background-color: var(--accent-orange);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .note-linkedin-badge:hover { transform: translateY(-2px); background-color: var(--accent-green); }
+
+    /* --------------------------------------------------
+       7. RESUME VIEW STYLES
+       -------------------------------------------------- */
+    .subpage-wrap {
+      width: 100%;
+      max-width: 1100px;
+      margin: 1rem auto 4rem auto;
+      padding: 0 1.5rem 3rem 1.5rem;
+    }
+
+    .resume-top-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .resume-kicker {
+      font-family: var(--font-handwritten);
+      font-size: 1.65rem;
+      color: var(--accent-orange);
+      font-weight: 700;
+    }
+
+    .resume-main-title {
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      line-height: 1;
+      margin: 0.25rem 0 0.85rem 0;
+    }
+
+    .resume-summary-text {
+      max-width: 680px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #4A4845;
+    }
+
+    .resume-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-orange {
+      background: var(--accent-orange);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.8rem 1.45rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-orange:hover { transform: translateY(-2px); opacity: 0.92; }
+
+    .btn-outline-card {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid #E2DDD5;
+      padding: 0.8rem 1.35rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-outline-card:hover { border-color: var(--accent-orange); transform: translateY(-2px); }
+
+    .resume-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #FFFFFF;
+      border: 1px solid #E2DDD5;
+      border-radius: 14px;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.03);
+      overflow: hidden;
+    }
+
+    .resume-meta-cell {
+      padding: 1.1rem 1.4rem;
+      border-right: 1px solid #EAE5DC;
+    }
+    .resume-meta-cell:last-child { border-right: none; }
+    .resume-meta-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-orange); }
+    .resume-meta-value { font-size: 0.92rem; font-weight: 700; color: var(--text-main); margin-top: 0.25rem; }
+
+    .resume-body-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2.2rem;
+      align-items: start;
+    }
+
+    .resume-section-heading {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .resume-section-heading span {
+      font-family: var(--font-handwritten);
+      color: var(--accent-orange);
+      font-size: 1.35rem;
+    }
+
+    .resume-card {
+      background: #FFFFFF;
+      border: 1px solid #E2DDD5;
+      border-radius: 16px;
+      padding: 1.6rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.03);
+    }
+
+    .resume-role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .resume-org { font-size: 1.15rem; font-weight: 800; color: var(--text-main); }
+    .resume-role-sub { font-size: 0.85rem; font-weight: 600; color: var(--accent-orange); margin-top: 0.15rem; }
+    .resume-period {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #F4F1EE;
+      color: #4A4845;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .resume-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .resume-bullets li {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #4A4845;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .resume-bullets li::before {
+      content: "•";
+      color: var(--accent-orange);
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .skill-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      background: #F8F5EF;
+      border: 1px solid #EAE5DC;
+      color: var(--text-main);
+    }
+
+    .skill-pill.green-pill {
+      background: rgba(46, 90, 68, 0.1);
+      border-color: rgba(46, 90, 68, 0.25);
+      color: var(--accent-green);
+    }
+
+    /* --------------------------------------------------
+       8. ABOUT / CREATIVE DIARY VIEW STYLES
+       -------------------------------------------------- */
+    .diary-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .diary-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .diary-tab-btn {
+      background: #FFFFFF;
+      border: 1px solid #E2DDD5;
+      color: var(--text-muted);
+      padding: 0.55rem 1.1rem;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .diary-tab-btn.active,
+    .diary-tab-btn:hover {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border-color: var(--text-main);
+    }
+
+    .diary-book-shell {
+      background: #FAF6EE;
+      border: 1px solid #E2DDD5;
+      border-radius: 20px;
+      box-shadow: 0 22px 50px rgba(35, 34, 32, 0.07);
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr;
+      min-height: 500px;
+      overflow: hidden;
+    }
+
+    .diary-binding-strip {
+      background: var(--accent-green);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      padding: 1.5rem 0;
+    }
+
+    .diary-ring {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-canvas);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.22);
+    }
+
+    .diary-page {
+      padding: 2.4rem 2.2rem;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 29px,
+        rgba(35, 34, 32, 0.05) 30px
+      );
+    }
+
+    .diary-page-left {
+      border-right: 1px dashed #D8D1C5;
+    }
+
+    .diary-date-tag {
+      font-family: var(--font-handwritten);
+      font-size: 1.55rem;
+      color: var(--accent-orange);
+      font-weight: 700;
+    }
+
+    .diary-entry-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0.25rem 0 1rem 0;
+    }
+
+    .diary-prose {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: #4A4845;
+      margin-bottom: 1rem;
+    }
+
+    .diary-custom-slot {
+      margin-top: 1.2rem;
+      padding: 1.25rem;
+      border-radius: 14px;
+      border: 2px dashed rgba(224, 90, 71, 0.45);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .diary-custom-slot-title {
+      font-family: var(--font-handwritten);
+      font-size: 1.4rem;
+      color: var(--accent-orange);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    /* --------------------------------------------------
+       9. CONTACT VIEW STYLES
+       -------------------------------------------------- */
+    .contact-grid-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2rem;
+      align-items: start;
+      margin-top: 2rem;
+    }
+
+    .contact-form-card {
+      background: #FFFFFF;
+      border: 1px solid #E2DDD5;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 38px rgba(0,0,0,0.05);
+    }
+
+    .contact-window-bar {
+      background: #EFECE6;
+      border-bottom: 1px solid #E2DDD5;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .contact-form-inner {
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid #E2DDD5;
+      background: #FAF8F5;
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--accent-orange);
+    }
+
+    .contact-side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .discovery-card {
+      background: #232220;
+      color: #F4F1EE;
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.08);
+    }
+
+    .discovery-script {
+      font-family: var(--font-handwritten);
+      font-size: 1.55rem;
+      color: var(--accent-orange);
+      font-weight: 700;
+    }
+
+    .discovery-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 0.2rem 0 0.6rem 0;
+    }
+
+    .discovery-copy {
+      font-size: 0.86rem;
+      line-height: 1.58;
+      color: rgba(244, 241, 238, 0.78);
+      margin-bottom: 1.25rem;
+    }
+
+    .status-info-card {
+      background: #FFFFFF;
+      border: 1px solid #E2DDD5;
+      border-radius: 18px;
+      padding: 1.4rem 1.6rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #F0ECE4;
+      font-size: 0.84rem;
+    }
+
+    .status-row:last-child { border-bottom: none; }
+    .status-key { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-orange); }
+    .status-val { font-weight: 700; color: var(--text-main); }
+
+    /* --------------------------------------------------
+       10. SHARED SITE FOOTER & INTERACTIVE MAIL DRAWER
+       -------------------------------------------------- */
+    .site-footer {
+      width: 100%;
+      background-color: var(--footer-bg);
+      color: #F4F1EE;
+      position: relative;
+      z-index: 30;
+      padding: 3rem 1.5rem 2.2rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .footer-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.6rem;
+      border-bottom: 1px solid var(--footer-border);
+      font-size: 0.85rem;
+      color: rgba(244, 241, 238, 0.72);
+    }
+
+    .footer-built-with {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-built-script {
+      font-family: var(--font-handwritten);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #F4F1EE;
+    }
+
+    .footer-clock-wrap {
+      font-variant-numeric: tabular-nums;
+      color: rgba(244, 241, 238, 0.68);
+      font-size: 0.82rem;
+    }
+
+    .footer-middle-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2.5rem;
+      padding: 2.8rem 0 2.5rem 0;
+      border-bottom: 1px solid var(--footer-border);
+      flex-wrap: wrap;
+    }
+
+    .footer-cta-kicker {
+      font-family: var(--font-handwritten);
+      font-size: 1.55rem;
+      color: var(--accent-orange);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-cta-headline {
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: #F4F1EE;
+      max-width: 660px;
+      margin-bottom: 1.6rem;
+    }
+
+    .footer-send-btn {
+      background-color: var(--accent-orange);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.85rem 1.4rem;
+      border-radius: 6px;
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .footer-send-btn:hover { transform: translateY(-2px); opacity: 0.94; }
+
+    .footer-nav-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.65rem;
+    }
+
+    .footer-links-heading {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-orange);
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-nav-link {
+      background: none;
+      border: none;
+      color: #F4F1EE;
+      font-family: var(--font-main);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-nav-link:hover {
+      color: var(--accent-orange);
+      transform: translateX(-3px);
+    }
+
+    /* Copy Mail Row with Left-Sliding Email & Click-Revealed Name + City */
+    .footer-mail-row {
+      padding: 1.6rem 0 1.4rem 0;
+      border-bottom: 1px solid var(--footer-border);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 76px;
+    }
+
+    .copy-mail-cluster {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    /* Sliding drawer from left into view when hovering Copy my mail */
+    .mail-slide-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      overflow: hidden;
+      max-width: 0;
+      opacity: 0;
+      transform: translateX(-28px);
+      transition:
+        max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.32s ease,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .copy-mail-cluster:hover .mail-slide-track,
+    .copy-mail-cluster.revealed .mail-slide-track {
+      max-width: 680px;
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .email-slide-badge {
+      background: var(--footer-surface);
+      border: 1px solid rgba(224, 90, 71, 0.45);
+      color: #F4F1EE;
+      padding: 0.55rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .identity-reveal-pill {
+      display: none;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(46, 90, 68, 0.25);
+      border: 1px solid rgba(46, 90, 68, 0.65);
+      color: #F4F1EE;
+      padding: 0.52rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .copy-mail-cluster.revealed .identity-reveal-pill {
+      display: inline-flex;
+      animation: popInChip 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popInChip {
+      from { opacity: 0; transform: translateX(-10px) scale(0.95); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .identity-city-tag {
+      color: var(--accent-orange);
+      font-weight: 700;
+    }
+
+    .copy-mail-btn {
+      background-color: var(--footer-surface);
+      border: 1px solid rgba(244, 241, 238, 0.16);
+      color: #F4F1EE;
+      padding: 0.68rem 1.15rem;
+      border-radius: 6px;
+      font-family: var(--font-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .copy-mail-btn:hover {
+      border-color: var(--accent-orange);
+    }
+
+    .footer-signature-giant {
+      text-align: center;
+      padding: 2.2rem 0 1.4rem 0;
+      font-family: var(--font-handwritten);
+      font-size: clamp(3rem, 7.8vw, 6.2rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #F4F1EE;
+      line-height: 0.95;
+      user-select: none;
+    }
+
+    .footer-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--footer-border);
+      font-size: 0.78rem;
+      color: rgba(244, 241, 238, 0.58);
+    }
+
+    .footer-vibe-pill {
+      background: var(--footer-surface);
+      border: 1px solid rgba(244, 241, 238, 0.1);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(244, 241, 238, 0.78);
+    }
+
+    /* MacBook Project Preview Modal */
+    .macbook-modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 100;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 2rem;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .macbook-modal-backdrop.active { pointer-events: auto; visibility: visible; }
+
+    .genie-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); opacity: 0; pointer-events: none; }
+    .genie-fx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+    .genie-mask {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      height: 85vh;
+      flex: none;
+      clip-path: path('M 0 0 Z');
+    }
+    .macbook-window-preview {
+      width: 100%;
+      height: 100%;
+      background: #202020;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform-origin: 100% 100%;
+    }
+    .genie-mask.is-animating .macbook-window-preview { will-change: transform; }
+    .macbook-titlebar { height: 48px; background: #2D2D2D; border-bottom: 1px solid #3A3A3A; display: flex; align-items: center; padding: 0 1.2rem; position: relative; }
+    .macbook-url-bar { margin: 0 auto; background: #1A1A1A; color: #A0A0A0; font-size: 0.8rem; padding: 0.3rem 1.5rem; border-radius: 8px; border: 1px solid #383838; width: 380px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .macbook-content-body { flex: 1; background: #141414; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
+    .macbook-hero-header { padding: 3rem 2.5rem; background: linear-gradient(180deg, #282828 0%, #141414 100%); color: #FFF; }
+    .macbook-hero-title { font-size: 2.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .macbook-hero-tag { font-size: 0.95rem; color: #A0A0A0; font-weight: 500; }
+    .macbook-media-frame { width: 100%; height: 480px; background: #000; overflow: hidden; }
+    .macbook-media-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+    @media (max-width: 980px) {
+      .hero-container,
+      .projects-grid,
+      .notes-grid,
+      .resume-meta-strip,
+      .resume-body-grid,
+      .diary-book-shell,
+      .contact-grid-layout {
+        grid-template-columns: 1fr;
+      }
+      .resume-meta-cell { border-right: none; border-bottom: 1px solid #EAE5DC; }
+      .resume-meta-cell:last-child { border-bottom: none; }
+      .diary-page-left { border-right: none; border-bottom: 1px dashed #D8D1C5; }
+      .macos-window { flex-direction: column; }
+      .macos-sidebar { width: 100%; }
+      .interactive-scroll-text .line { white-space: normal; }
+      nav { gap: 1.1rem; padding: 0.65rem 1.3rem; }
+      .footer-nav-col { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SPOTLIGHT CANVAS GRID -->
+  <canvas id="hero-grid-canvas"></canvas>
+
+  <!-- OPENING SIGNATURE OVERLAY -->
+  <div class="opening-overlay">
+    <div class="signature-stroke">Nirbhava</div>
+  </div>
+
+  <!-- HEADER NAVIGATION WITH HAND-DRAWN HOVER ILLUSTRATIONS -->
+  <header>
+    <div class="brand-logo" onclick="navigateTo('home')">NS.</div>
+    <nav aria-label="Primary Navigation">
+      <!-- Work -->
+      <a href="#work" class="nav-link" data-nav="work" onclick="handleNavClick(event, 'work')">
+        Work
+        <svg class="nav-doodle doodle-work" viewBox="0 0 112 58" aria-hidden="true">
+          <path d="M12 18 L24 12 L28 24 L16 30 Z" />
+          <path d="M24 12 L34 15 L36 26 L28 24" />
+          <path d="M84 14 L92 6 L96 16 Z" />
+          <line x1="78" y1="8" x2="75" y2="3" />
+          <line x1="99" y1="11" x2="105" y2="8" />
+          <path d="M36 33 C28 36, 30 49, 54 49 C78 49, 84 36, 68 31 C56 28, 39 30, 35 37" />
+        </svg>
+      </a>
+
+      <!-- Resume -->
+      <a href="#resume" class="nav-link" data-nav="resume" onclick="handleNavClick(event, 'resume')">
+        Resume
+        <svg class="nav-doodle doodle-resume" viewBox="0 0 116 56" aria-hidden="true">
+          <path d="M12 8 L22 8 L26 12 L26 24 L12 24 Z" />
+          <line x1="15" y1="14" x2="22" y2="14" />
+          <line x1="15" y1="18" x2="21" y2="18" />
+          <path d="M96 8 L98 14 L104 16 L98 18 L96 24 L94 18 L88 16 L94 14 Z" />
+          <path d="M24 44 C44 41, 72 41, 92 44" />
+          <path d="M32 49 C50 47, 68 47, 84 49" />
+        </svg>
+      </a>
+
+      <!-- About -->
+      <a href="#about" class="nav-link" data-nav="about" onclick="handleNavClick(event, 'about')">
+        About
+        <svg class="nav-doodle doodle-about" viewBox="0 0 108 56" aria-hidden="true">
+          <path d="M16 16 C16 11, 22 11, 22 15 C22 11, 28 11, 28 16 C28 21, 22 25, 22 25 C22 25, 16 21, 16 16 Z" />
+          <line x1="86" y1="9" x2="84" y2="21" />
+          <line x1="92" y1="10" x2="90" y2="22" />
+          <line x1="81" y1="13" x2="95" y2="14" />
+          <line x1="80" y1="18" x2="94" y2="19" />
+          <path d="M30 33 C22 37, 25 49, 53 49 C80 49, 85 36, 68 31 C54 27, 33 29, 28 36" />
+        </svg>
+      </a>
+
+      <!-- Contact -->
+      <a href="#contact" class="nav-link" data-nav="contact" onclick="handleNavClick(event, 'contact')">
+        Contact
+        <svg class="nav-doodle doodle-contact" viewBox="0 0 124 58" aria-hidden="true">
+          <line x1="12" y1="12" x2="10" y2="24" />
+          <line x1="18" y1="12" x2="16" y2="24" />
+          <line x1="7" y1="16" x2="21" y2="16" />
+          <line x1="6" y1="20" x2="20" y2="20" />
+          <path d="M98 25 L96 11 C96 9, 100 9, 100 12 L102 22 L106 10 C107 8, 111 9, 110 12 L106 24 C110 24, 112 29, 108 33 C104 36, 97 35, 96 30 Z" />
+          <path d="M26 34 C18 39, 22 50, 60 50 C96 50, 100 37, 80 31 C64 27, 32 29, 24 37" />
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <!-- ==================================================
+       VIEW 1: HOME (HERO + SCROLL MASK + WORK + NOTES)
+       ================================================== -->
+  <div class="page-view active-view" id="view-home">
+    <main class="hero-container">
+
+      <!-- LEFT STACK -->
+      <div class="col-left">
+        <div class="card-focused">
+          <div class="card-label">★ Currently Focused on</div>
+          <ul>
+            <li>End-to-end UX flows & concept planning</li>
+            <li>Multi-desk & group workflow systems</li>
+            <li>Clear information architecture & prototyping</li>
+          </ul>
+        </div>
+
+        <div class="card-folders">
+          <div class="window-header">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <div class="folders-section-title">What I do?</div>
+          <div class="folders-grid">
+            <div class="folder-item">Concept & UX</div>
+            <div class="folder-item">UI Design</div>
+            <div class="folder-item">Design thinking</div>
+            <div class="folder-item">Ideation</div>
+            <div class="folder-item">Prototyping</div>
+            <div class="folder-item">User Research</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER ID BADGE -->
+      <div class="col-center">
+        <div class="id-card-wrapper">
+          <div class="lanyard-strap"></div>
+          <div class="lanyard-clip"></div>
+
+          <div class="center-id-badge">
+            <div class="id-photo-frame">
+              <video autoplay loop muted playsinline controls>
+                <source src="./assets/project-video.mp4" type="video/mp4">
+                <img src="image_a9ebc2.jpg" alt="Nirbhava">
+              </video>
+            </div>
+            <div class="id-card-details">
+              <h1>Nirbhava</h1>
+              <div class="title">Product Designer</div>
+              <p>Shaping concepts, user journeys, and interfaces with clarity and intent.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT STACK -->
+      <div class="col-right">
+        <div class="card-stamp">
+          <div class="stamp-artwork-frame">
+            <img src="./assets/project-image.png" alt="Project Image">
+
+          </div>
+          <div class="stamp-details">
+            <div class="stamp-label">Based In</div>
+            <div class="stamp-val">Satara / Pune</div>
+          </div>
+        </div>
+
+        <div class="card-experience">
+          <div class="paperclip-icon"></div>
+          <div class="exp-badge">Product Craft</div>
+          <p>Blending user research, early concept ideation, structured flows, and interactive prototypes across web and mobile.</p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- STEPPED MASKED PURE BLACK CANVAS SECTION -->
+    <section class="stepped-black-section" id="steppedBlackSection">
+      <div class="stepped-black-mask-container" id="blackMaskContainer">
+        <canvas id="dark-grid-canvas"></canvas>
+
+        <div class="portfolio-content-viewport">
+          <h2 class="interactive-scroll-text" id="scrollText">
+            <span class="line">Thoughtful concepts,</span>
+            <span class="line">structured user journeys, and</span>
+            <span class="line">products that hold up</span>
+          </h2>
+
+          <!-- Left Official 5-Color Figma Icon -->
+          <div class="sticker-object sticker-figma" id="stickerFigma">
+            <svg viewBox="0 0 38 57" fill="none" style="width: 100%; height: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.45));">
+              <path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38L19 38L19 28.5Z" fill="#0ACF83"/>
+              <path d="M0 47.5C0 42.2533 4.25329 38 9.5 38L19 38L19 47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#1ABCFE"/>
+              <path d="M0 28.5C0 23.2533 4.25329 19 9.5 19L19 19L19 28.5L9.5 28.5C4.25329 28.5 0 24.2467 0 19Z" fill="#EA4C1D"/>
+              <path d="M0 9.5C0 4.25329 4.25329 0 9.5 0L19 0L19 9.5L9.5 9.5C4.25329 9.5 0 5.24671 0 0Z" fill="#F24E1E"/>
+              <path d="M19 0C19 0 23.2533 0 28.5 0C33.7467 0 38 4.25329 38 9.5C38 14.7467 33.7467 19 28.5 19L19 19L19 0Z" fill="#A259FF"/>
+            </svg>
+          </div>
+
+          <!-- Right Pixel Character Sticker -->
+          <div class="sticker-object sticker-pixel-robot" id="stickerRobot">
+            <svg viewBox="0 0 100 100" fill="none" style="width: 100%; height: auto; filter: drop-shadow(0 12px 20px rgba(0,0,0,0.5));">
+              <rect x="20" y="20" width="60" height="50" rx="8" fill="#C46D54"/>
+              <rect x="0" y="35" width="20" height="20" rx="4" fill="#A85842"/>
+              <rect x="80" y="35" width="20" height="20" rx="4" fill="#A85842"/>
+              <rect x="32" y="32" width="10" height="12" fill="#1A1A1A"/>
+              <rect x="58" y="32" width="10" height="12" fill="#1A1A1A"/>
+              <rect x="30" y="70" width="14" height="20" rx="3" fill="#A85842"/>
+              <rect x="56" y="70" width="14" height="20" rx="3" fill="#A85842"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACES & PROJECTS SECTION -->
+    <section class="workspace-section" id="work-section">
+      <div class="macos-window" id="macWindow">
+        <div class="macos-sidebar">
+          <div class="window-controls">
+            <span class="control-dot close-dot"></span>
+            <span class="control-dot min-dot"></span>
+            <span class="control-dot max-dot"></span>
+          </div>
+
+          <ul class="sidebar-menu">
+            <li class="sidebar-item active" onclick="switchTab('projects', this)">
+              <svg class="sidebar-svg-icon" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
+              Projects
+            </li>
+            <li class="sidebar-item" onclick="switchTab('behance', this)">
+              <svg class="sidebar-svg-icon" viewBox="0 0 24 24"><path d="M22 7h-7v-2h7v2zm-1.726 10c-1.18 0-2.158-.628-2.618-1.583h7.904c-.116.892-.68 1.583-1.636 1.583zm-2.584-4.81c0-.987.712-1.69 1.77-1.69.96 0 1.638.602 1.838 1.69h-3.608zm6.31 1.25c0-3.32-2.128-5.44-5.426-5.44-3.32 0-5.58 2.37-5.58 5.58 0 3.37 2.21 5.58 5.76 5.58 2.76 0 4.74-1.42 5.25-3.32h-2.39c-.31.83-1.35 1.4-2.73 1.4-1.75 0-3.02-1.07-3.15-2.81h8.24c.02-.32.035-.68.035-1z"/></svg>
+              Behance
+            </li>
+          </ul>
+        </div>
+
+        <div class="macos-main">
+          <div class="macos-topbar" id="topbarTitle">Nirbhava | Projects</div>
+
+          <div class="content-viewport">
+            <div class="tab-content active" id="tab-projects">
+              <div class="projects-grid">
+
+                <!-- PROJECT 1: Sahajyoga Accommodation System -->
+                <a href="./projects/sahajyoga-accommodation-system.pdf" target="_blank" class="project-card">
+                  <div class="project-image">
+                    <img src="./assets/sahajyoga-preview.png" alt="Sahajyoga Accommodation System UI/UX">
+                  </div>
+
+                  <div class="project-content">
+                    <h3>Sahajyoga Accommodation System</h3>
+                    <p>UI/UX Design</p>
+                  </div>
+
+                  <div class="project-hover-overlay">
+                    <span class="view-project-pill">View Project</span>
+                  </div>
+                </a>
+
+                <!-- PROJECT 2: Fashion & Numismatics E-Commerce -->
+                <a href="./projects/fashion-numismatics-ecommerce.html" target="_blank" class="project-card">
+                  <div class="project-image">
+                    <img src="./assets/fashion-numismatics-preview.png" alt="Fashion and Numismatics E-Commerce Platform">
+                  </div>
+
+                  <div class="project-content">
+                    <h3>Fashion & Numismatics E-Commerce Platform</h3>
+                    <p>UI Design</p>
+                  </div>
+
+                  <div class="project-hover-overlay">
+                    <span class="view-project-pill">View Project</span>
+                  </div>
+                </a>
+
+                <!-- PROJECT 3: COMING SOON -->
+                <div class="project-card coming-soon" onclick="openProjectPreview('Coming Soon', 'Product Design Case Study · In Progress', './assets/project-image.png', 'https://nirbhava.design/coming-soon')">
+                  <div class="coming-soon-content">
+                    <h3>Coming Soon</h3>
+                  </div>
+
+                  <div class="project-hover-overlay">
+                    <span class="view-project-pill">View Project</span>
+                  </div>
+                </div>
+
+                <!-- PROJECT 4: COMING SOON -->
+                <div class="project-card coming-soon" onclick="openProjectPreview('Coming Soon', 'UX & Concept Exploration · In Progress', './assets/project-image.png', 'https://nirbhava.design/coming-soon')">
+                  <div class="coming-soon-content">
+                    <h3>Coming Soon</h3>
+                  </div>
+
+                  <div class="project-hover-overlay">
+                    <span class="view-project-pill">View Project</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="tab-content" id="tab-behance">
+              <div style="text-align:center; padding: 4rem 1rem; color: var(--text-muted);">
+                <h3>🎨 Case Study Decks & Visual Explorations</h3>
+                <p style="margin-top:0.5rem; font-size:0.88rem;">Click any project card under Projects to inspect its full case study preview.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOME NOTES SECTION (TAPED SPIRAL NOTEPADS) -->
+    <section class="notes-section" id="notes-section">
+      <div class="notes-header">
+        <h2 class="notes-title">SOME NOTES</h2>
+        <span class="notes-subtitle">from collaborators</span>
+      </div>
+
+      <div class="notes-grid">
+        <!-- Note 1 -->
+        <div class="note-column">
+          <article class="notepad-card">
+            <div class="notepad-tape" aria-hidden="true"></div>
+            <div class="notepad-spine spine-amber" aria-hidden="true">
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+            </div>
+            <div class="notepad-body">
+              <h3 class="note-headline">“Clear concept structure from day one”</h3>
+              <div class="note-scroll-area">
+                Nirbhava approaches every problem by mapping out how people actually move through a task before refining visuals. Her structured flows and early ideation sessions save time later in development and keep everyone aligned on why each screen exists.
+              </div>
+            </div>
+          </article>
+          <div class="note-author-bar">
+            <div>
+              <div class="note-author-name">Siddharth Patil</div>
+              <div class="note-author-role">Product Mentor @ Design Studio</div>
+            </div>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="note-linkedin-badge" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <!-- Note 2 -->
+        <div class="note-column">
+          <article class="notepad-card">
+            <div class="notepad-tape" aria-hidden="true"></div>
+            <div class="notepad-spine spine-green" aria-hidden="true">
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+            </div>
+            <div class="notepad-body">
+              <h3 class="note-headline">“Thoughtful ideation paired with real prototypes”</h3>
+              <div class="note-scroll-area">
+                Whether sketching out early concepts or turning user flows into clickable prototypes, Nirbhava stays practical and adaptable. She listens carefully to feedback, spots missing edge cases early, and keeps interfaces clean and easy to follow.
+              </div>
+            </div>
+          </article>
+          <div class="note-author-bar">
+            <div>
+              <div class="note-author-name">Ananya Deshpande</div>
+              <div class="note-author-role">Collaborator @ Digital Product Team</div>
+            </div>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="note-linkedin-badge" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <!-- Note 3 -->
+        <div class="note-column">
+          <article class="notepad-card">
+            <div class="notepad-tape" aria-hidden="true"></div>
+            <div class="notepad-spine spine-orange" aria-hidden="true">
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+              <span class="binder-hole"></span>
+            </div>
+            <div class="notepad-body">
+              <h3 class="note-headline">“Strong visual instinct & steady execution”</h3>
+              <div class="note-scroll-area">
+                From campaign graphics to multi-step product flows, Nirbhava brings consistency, curiosity, and genuine care to her craft. She turns rough notes into clear visual stories without overcomplicating the experience for the end user.
+              </div>
+            </div>
+          </article>
+          <div class="note-author-bar">
+            <div>
+              <div class="note-author-name">Pranav Kulkarni</div>
+              <div class="note-author-role">Project Lead @ Creative Sprint</div>
+            </div>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="note-linkedin-badge" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================================================
+       VIEW 2: RESUME PAGE (YOUR BACKGROUND & CRAFT)
+       ================================================== -->
+  <div class="page-view" id="view-resume">
+    <div class="subpage-wrap">
+      <div class="resume-top-banner">
+        <div>
+          <div class="resume-kicker">the design record</div>
+          <h1 class="resume-main-title">RESUME</h1>
+          <p class="resume-summary-text">
+            Product designer focused on user experience design, early concept planning, ideation, user flows, and interactive prototyping. Third-year design student at DYPIU with hands-on freelance UI/UX and graphic design experience across digital products and campaigns.
+          </p>
+        </div>
+
+        <div class="resume-actions">
+          <button class="btn-orange" onclick="window.print()">Print / Save PDF ↗</button>
+          <button class="btn-outline-card" onclick="navigateTo('contact')">Contact Me ↗</button>
+        </div>
+      </div>
+
+      <div class="resume-meta-strip">
+        <div class="resume-meta-cell">
+          <div class="resume-meta-label">Name</div>
+          <div class="resume-meta-value">Nirbhava Sawant</div>
+        </div>
+        <div class="resume-meta-cell">
+          <div class="resume-meta-label">Role Focus</div>
+          <div class="resume-meta-value">Product Designer (UX & Concept)</div>
+        </div>
+        <div class="resume-meta-cell">
+          <div class="resume-meta-label">Based In</div>
+          <div class="resume-meta-value">Satara / Pune, India</div>
+        </div>
+      </div>
+
+      <div class="resume-body-grid">
+        <!-- Left Column: Experience -->
+        <div>
+          <h2 class="resume-section-heading"><span>01</span> Experience & Training</h2>
+
+          <div class="resume-card">
+            <div class="resume-role-header">
+              <div>
+                <div class="resume-org">Freelance Product, UI/UX & Graphic Designer</div>
+                <div class="resume-role-sub">Independent Client & Case Study Work</div>
+              </div>
+              <span class="resume-period">Ongoing</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Plan product concepts, user flows, information architecture, and interactive prototypes for web and mobile workflows.</li>
+              <li>Design multi-role operational flows, shared cart/group ordering experiences, and visual case studies.</li>
+              <li>Create posters, brochures, social media visuals, and brand assets tailored to client and cultural initiatives.</li>
+            </ul>
+          </div>
+
+          <div class="resume-card">
+            <div class="resume-role-header">
+              <div>
+                <div class="resume-org">Idealocean Technologies</div>
+                <div class="resume-role-sub">Graphic Designer · Satara</div>
+              </div>
+              <span class="resume-period">2024</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Designed digital and print promotional creatives including social media posts, web banners, posters, and display materials.</li>
+              <li>Collaborated with team members to deliver consistent visual assets across commercial and local campaigns.</li>
+            </ul>
+          </div>
+
+          <div class="resume-card">
+            <div class="resume-role-header">
+              <div>
+                <div class="resume-org">Future Interns</div>
+                <div class="resume-role-sub">UI/UX Design Intern</div>
+              </div>
+              <span class="resume-period">Internship</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Completed structured UI/UX design tasks covering user journeys, wireframes, and interactive interface prototypes.</li>
+              <li>Iterated on design feedback and usability considerations to strengthen end-to-end product presentation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Column: Skills, Tools & Education -->
+        <div>
+          <h2 class="resume-section-heading"><span>02</span> Capabilities & Tools</h2>
+
+          <div class="resume-card">
+            <div class="resume-org" style="font-size:1rem;">UX & Concept Planning</div>
+            <div class="pill-group">
+              <span class="skill-pill">UX Design</span>
+              <span class="skill-pill">Concept Planning</span>
+              <span class="skill-pill">Ideation</span>
+              <span class="skill-pill">User Flows</span>
+              <span class="skill-pill">Information Architecture</span>
+              <span class="skill-pill">Interactive Prototyping</span>
+            </div>
+          </div>
+
+          <div class="resume-card">
+            <div class="resume-org" style="font-size:1rem;">Design & Frontend Tools</div>
+            <div class="pill-group">
+              <span class="skill-pill green-pill">Figma</span>
+              <span class="skill-pill green-pill">Framer</span>
+              <span class="skill-pill green-pill">Adobe Creative Suite</span>
+              <span class="skill-pill">HTML & CSS</span>
+              <span class="skill-pill">Tailwind</span>
+              <span class="skill-pill">React & JavaScript</span>
+              <span class="skill-pill">Google Stitch</span>
+              <span class="skill-pill">Claude</span>
+            </div>
+          </div>
+
+          <h2 class="resume-section-heading" style="margin-top:1.5rem;"><span>03</span> Education & Credentials</h2>
+
+          <div class="resume-card">
+            <div class="resume-role-header">
+              <div>
+                <div class="resume-org">D.Y. Patil International University (DYPIU)</div>
+                <div class="resume-role-sub">B.Des / Undergraduate Design Student (3rd Year) · Pune</div>
+              </div>
+              <span class="resume-period">3rd Year</span>
+            </div>
+            <p class="resume-summary-text" style="font-size:0.84rem;">
+              Building a strong foundation in product design, user experience thinking, prototyping, and visual craft.
+            </p>
+          </div>
+
+          <div class="resume-card">
+            <div class="resume-org" style="font-size:1rem;">Certifications</div>
+            <ul class="resume-bullets" style="margin-top:0.6rem;">
+              <li>Google UX Design Certificate</li>
+              <li>Bharatnatyam Visharad Poorna (2022)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================
+       VIEW 3: ABOUT / CREATIVE DIARY VIEW
+       ================================================== -->
+  <div class="page-view" id="view-about">
+    <div class="subpage-wrap">
+      <div class="diary-header-row">
+        <div>
+          <div class="resume-kicker">sketchbook & journal</div>
+          <h1 class="resume-main-title">DESIGN DIARY</h1>
+          <p class="resume-summary-text">
+            Notes from between Pune and Satara—how concepts start, how everyday observation shapes user flows, and a dedicated space ready for your custom diary entry.
+          </p>
+        </div>
+
+        <div class="diary-tabs" role="tablist" aria-label="Diary Entries">
+          <button class="diary-tab-btn active" onclick="switchDiaryEntry('entry-1', this)">Entry 01 · Concept First</button>
+          <button class="diary-tab-btn" onclick="switchDiaryEntry('entry-2', this)">Entry 02 · Rhythm & Craft</button>
+          <button class="diary-tab-btn" onclick="switchDiaryEntry('entry-3', this)">Entry 03 · Your Diary Slot</button>
+        </div>
+      </div>
+
+      <div class="diary-book-shell">
+        <div class="diary-binding-strip" aria-hidden="true">
+          <span class="diary-ring"></span>
+          <span class="diary-ring"></span>
+          <span class="diary-ring"></span>
+          <span class="diary-ring"></span>
+          <span class="diary-ring"></span>
+          <span class="diary-ring"></span>
+        </div>
+
+        <!-- Left Diary Page -->
+        <div class="diary-page diary-page-left" id="diaryLeftPage">
+          <div class="diary-date-tag" id="diaryDateLabel">Page 01 · Product Thinking</div>
+          <h2 class="diary-entry-title" id="diaryHeading">Why I start with the concept before the screen</h2>
+          <p class="diary-prose" id="diaryPara1">
+            When a new problem lands in front of me, the temptation to open a canvas and pick colors right away is strong—especially when working with tools like Figma, Framer, or AI-assisted layout generators. Yet the clearest interfaces come from slowing down first to map out the real user need, the flow, and the edge cases.
+          </p>
+          <p class="diary-prose" id="diaryPara2">
+            Good product design feels calm because the structure underneath has already done the heavy lifting. When the journey makes sense, the visual layer has room to breathe and support the user instead of distracting them.
+          </p>
+        </div>
+
+        <!-- Right Diary Page -->
+        <div class="diary-page" id="diaryRightPage">
+          <div class="diary-date-tag">Field Notes & Space for Yours</div>
+          <h2 class="diary-entry-title">Everyday observations & next additions</h2>
+          <p class="diary-prose">
+            Moving between Satara and Pune—and balancing design coursework, client commissions, and creative pursuits—keeps my perspective grounded in real people and real routines.
+          </p>
+          <div class="diary-custom-slot" id="diaryCustomContainer">
+            <div class="diary-custom-slot-title">✎ Custom Diary Entry Placeholder</div>
+            <p class="diary-prose" style="margin-bottom:0; font-size:0.86rem;">
+              Whenever you finish writing or building your custom diary section, you can drop your own text, sketches, or interactive diary components right inside <code>#diaryCustomContainer</code> without changing the rest of the page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================
+       VIEW 4: CONTACT VIEW
+       ================================================== -->
+  <div class="page-view" id="view-contact">
+    <div class="subpage-wrap">
+      <div class="resume-kicker">say hi</div>
+      <h1 class="resume-main-title">LET'S TALK.</h1>
+      <p class="resume-summary-text">
+        Share a note about a product role, UX concept, or design collaboration. Your message will be prepared directly for <strong>nirbhava.design061@gmail.com</strong>.
+      </p>
+
+      <div class="contact-grid-layout">
+        <div class="contact-form-card">
+          <div class="contact-window-bar">
+            <div class="window-controls">
+              <span class="control-dot close-dot"></span>
+              <span class="control-dot min-dot"></span>
+              <span class="control-dot max-dot"></span>
+            </div>
+            <span>nirbhava.design061@gmail.com</span>
+          </div>
+
+          <form class="contact-form-inner" onsubmit="handleContactSubmit(event)">
+            <div class="field-group">
+              <label for="contactName">Your Name</label>
+              <input id="contactName" type="text" placeholder="Enter your name" required>
+            </div>
+
+            <div class="field-group">
+              <label for="contactEmail">Your Email</label>
+              <input id="contactEmail" type="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="field-group">
+              <label for="contactTopic">What are you reaching out for?</label>
+              <select id="contactTopic">
+                <option value="Product Design Opportunity">Product Design Opportunity</option>
+                <option value="UX Concept & Prototyping">UX Concept & Prototyping</option>
+                <option value="UI & Visual / Graphic Design">UI & Visual / Graphic Design</option>
+                <option value="Collaboration">Collaboration</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="4" placeholder="Tell me a little about what you're building..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-orange" style="justify-content:center;">Send Message ↗</button>
+            <div id="contactFeedback" style="font-size:0.84rem; color:var(--accent-green); font-weight:700; min-height:1.2rem;"></div>
+          </form>
+        </div>
+
+        <div class="contact-side-stack">
+          <div class="discovery-card">
+            <div class="discovery-script">quick sync</div>
+            <div class="discovery-title">Design & UX Chat</div>
+            <p class="discovery-copy">
+              Open to product design roles, freelance UI/UX and graphic design work, and thoughtful product challenges.
+            </p>
+            <button class="btn-orange" onclick="copyPortfolioEmail()">Copy Mail Address ↗</button>
+          </div>
+
+          <div class="status-info-card">
+            <div class="status-row">
+              <span class="status-key">Status</span>
+              <span class="status-val" style="color:var(--accent-green);">● Open to opportunities</span>
+            </div>
+            <div class="status-row">
+              <span class="status-key">Based In</span>
+              <span class="status-val">Satara / Pune</span>
+            </div>
+            <div class="status-row">
+              <span class="status-key">Time Zone</span>
+              <span class="status-val">IST · UTC +5:30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================
+       SHARED FOOTER (PRESENT ON EVERY VIEW)
+       ================================================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top-meta">
+        <div class="footer-built-with">
+          <span class="footer-built-script">Built with</span>
+          <span title="Figma">❖</span>
+          <span title="Framer">⚡</span>
+          <span title="React & Tailwind">✳</span>
+          <span class="footer-built-script">and thoughtful craft!</span>
+          <span style="color:var(--accent-orange);">♥</span>
+        </div>
+        <div class="footer-clock-wrap" id="footerClock">8:42:00 PM | Monday, November 30, 2026</div>
+      </div>
+
+      <div class="footer-middle-grid">
+        <div>
+          <div class="footer-cta-kicker">get in touch</div>
+          <h2 class="footer-cta-headline">GOT A PROJECT YOU WANT TO TALK ABOUT?</h2>
+          <button class="footer-send-btn" onclick="navigateTo('contact')">
+            SEND ME A MESSAGE ↗
+          </button>
+        </div>
+
+        <div class="footer-nav-col">
+          <div class="footer-links-heading">LINKS</div>
+          <button class="footer-nav-link" onclick="navigateTo('home')">HOME ↗</button>
+          <button class="footer-nav-link" onclick="navigateTo('work')">WORK ↗</button>
+          <button class="footer-nav-link" onclick="navigateTo('about')">ABOUT ↗</button>
+          <button class="footer-nav-link" onclick="navigateTo('resume')">RESUME ↗</button>
+          <button class="footer-nav-link" onclick="navigateTo('contact')">CONTACT ↗</button>
+        </div>
+      </div>
+
+      <!-- Copy Mail Interactive Row -->
+      <div class="footer-mail-row">
+        <div class="copy-mail-cluster" id="copyMailCluster">
+          <div class="mail-slide-track" id="mailSlideTrack">
+            <span class="email-slide-badge" id="emailSlideBadge">nirbhava.design061@gmail.com</span>
+            <span class="identity-reveal-pill" id="identityRevealPill">
+              <strong id="revealedName">Nirbhava Sawant</strong>
+              <span>·</span>
+              <span class="identity-city-tag" id="revealedCity">Satara / Pune</span>
+            </span>
+          </div>
+
+          <button type="button" class="copy-mail-btn" id="copyMailBtn" onclick="copyPortfolioEmail()">
+            <span>✉</span>
+            <span id="copyMailBtnLabel">Copy my mail</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-signature-giant">NIRBHAVA SAWANT</div>
+
+      <div class="footer-bottom-bar">
+        <span>© 2026 Nirbhava Sawant · Product Designer</span>
+        <div class="footer-vibe-pill">
+          <span>Shaping UX concepts &amp; interactive flows</span>
+          <span>✦</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MacBook Style Project Preview Modal -->
+  <div class="macbook-modal-backdrop" id="macbookModal" onclick="closeProjectPreview(event)">
+    <div class="genie-dim" id="genieDim"></div>
+    <svg class="genie-fx" aria-hidden="true">
+      <g id="genieShadowG" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path id="gSil" d="M0 0Z"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="3.3"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="9.3"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="17.0"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="26.2"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="36.7"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="48.2"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="60.8"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="74.2"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="88.6"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="103.8"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="119.7"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="136.4"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="153.8"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="171.9"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="190.6"/>
+        <use href="#gSil" stroke="rgb(8,10,22)" stroke-opacity="0.021" stroke-width="210.0"/>
+      </g>
+    </svg>
+    <div class="genie-mask" id="genieMask">
+      <div class="macbook-window-preview" onclick="event.stopPropagation()">
+        <div class="macbook-titlebar">
+          <div class="window-controls">
+            <span class="control-dot close-dot" onclick="closeProjectPreview()"></span>
+            <span class="control-dot min-dot" onclick="closeProjectPreview()"></span>
+            <span class="control-dot max-dot"></span>
+          </div>
+          <div class="macbook-url-bar" id="modalUrlBar">https://nirbhava.design/project</div>
+        </div>
+        <div class="macbook-content-body">
+          <div class="macbook-hero-header">
+            <h2 class="macbook-hero-title" id="modalTitle">Project Title</h2>
+            <div class="macbook-hero-tag" id="modalSubtitle">Subheading Details</div>
+          </div>
+          <div class="macbook-media-frame">
+            <img id="modalCoverImg" src="" alt="Project Preview">
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg class="genie-fx" aria-hidden="true">
+      <g id="genieEdgeG" fill="none" stroke-linecap="round">
+        <path id="gEdge" d="M0 0" stroke="rgba(255,255,255,0.55)" stroke-width="1.25"/>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    /* --------------------------------------------------
+       VIEW NAVIGATION (WORK / RESUME / ABOUT / CONTACT)
+       -------------------------------------------------- */
+    function navigateTo(viewName) {
+      const views = {
+        home: document.getElementById('view-home'),
+        resume: document.getElementById('view-resume'),
+        about: document.getElementById('view-about'),
+        contact: document.getElementById('view-contact')
+      };
+
+      Object.values(views).forEach(v => v.classList.remove('active-view'));
+      document.querySelectorAll('nav a.nav-link').forEach(a => a.classList.remove('active-nav'));
+
+      if (viewName === 'work') {
+        views.home.classList.add('active-view');
+        const activeLink = document.querySelector('nav a.nav-link[data-nav="work"]');
+        if (activeLink) activeLink.classList.add('active-nav');
+        setTimeout(() => {
+          const macWin = document.getElementById('macWindow');
+          if (macWin) macWin.classList.add('opened');
+          const workEl = document.getElementById('work-section');
+          if (workEl) workEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+        return;
+      }
+
+      const targetView = views[viewName] || views.home;
+      targetView.classList.add('active-view');
+
+      const navLink = document.querySelector(`nav a.nav-link[data-nav="${viewName}"]`);
+      if (navLink) navLink.classList.add('active-nav');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.ScrollTrigger) {
+        setTimeout(() => ScrollTrigger.refresh(), 120);
+      }
+    }
+
+    function handleNavClick(event, target) {
+      event.preventDefault();
+      navigateTo(target);
+    }
+
+    /* --------------------------------------------------
+       COPY MAIL INTERACTION (HOVER SLIDE + CLICK REVEAL)
+       -------------------------------------------------- */
+    const PORTFOLIO_EMAIL = 'nirbhava.design061@gmail.com';
+    const PORTFOLIO_NAME = 'Nirbhava Sawant';
+    const PORTFOLIO_CITY = 'Satara / Pune';
+
+    function copyPortfolioEmail() {
+      const cluster = document.getElementById('copyMailCluster');
+      const btnLabel = document.getElementById('copyMailBtnLabel');
+      const nameEl = document.getElementById('revealedName');
+      const cityEl = document.getElementById('revealedCity');
+
+      nameEl.textContent = PORTFOLIO_NAME;
+      cityEl.textContent = PORTFOLIO_CITY;
+      cluster.classList.add('revealed');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PORTFOLIO_EMAIL).catch(() => {});
+      }
+
+      btnLabel.textContent = 'Copied!';
+      setTimeout(() => {
+        btnLabel.textContent = 'Copy my mail';
+      }, 2200);
+    }
+
+    /* --------------------------------------------------
+       DIARY TAB SWITCHER
+       -------------------------------------------------- */
+    function switchDiaryEntry(entryId, btn) {
+      document.querySelectorAll('.diary-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const dateEl = document.getElementById('diaryDateLabel');
+      const headEl = document.getElementById('diaryHeading');
+      const p1El = document.getElementById('diaryPara1');
+      const p2El = document.getElementById('diaryPara2');
+
+      if (entryId === 'entry-1') {
+        dateEl.textContent = 'Page 01 · Product Thinking';
+        headEl.textContent = 'Why I start with the concept before the screen';
+        p1El.textContent = 'When a new problem lands in front of me, jumping straight into screens is easy—especially with modern design and prototyping tools. Instead, I spend time shaping the core concept, user flow, and key decision points so the structure carries the experience.';
+        p2El.textContent = 'When the journey is logical and clear, visual polish and motion feel purposeful rather than decorative.';
+      } else if (entryId === 'entry-2') {
+        dateEl.textContent = 'Page 02 · Craft & Exploration';
+        headEl.textContent = 'Balancing systems, motion, and visual storytelling';
+        p1El.textContent = 'Working across UX case studies, interactive prototypes, and graphic design taught me how different visual languages communicate tone. A clean workflow needs clarity and hierarchy, while brand and cultural work thrives on expression and rhythm.';
+        p2El.textContent = 'I use tools like Figma, Framer, Adobe Creative Suite, and frontend prototyping to test ideas quickly and refine details with care.';
+      } else {
+        dateEl.textContent = 'Page 03 · Custom Diary Entry';
+        headEl.textContent = 'Your upcoming diary section lives right here';
+        p1El.textContent = 'This page is set up so you can plug in your own diary layout, handwritten notes, or personal stories whenever it is ready.';
+        p2El.textContent = 'All navigation links and the shared footer stay connected seamlessly.';
+      }
+    }
+
+    /* --------------------------------------------------
+       CONTACT FORM HANDLER
+       -------------------------------------------------- */
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const topic = document.getElementById('contactTopic').value;
+      const msg = document.getElementById('contactMessage').value.trim();
+      const feedback = document.getElementById('contactFeedback');
+
+      feedback.textContent = `Drafted for ${PORTFOLIO_EMAIL} — thank you, ${name}!`;
+      const subject = encodeURIComponent(`Portfolio Inquiry: ${topic} (from ${name})`);
+      const body = encodeURIComponent(`${msg}\n\nFrom: ${name}`);
+      window.location.href = `mailto:${PORTFOLIO_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    /* --------------------------------------------------
+       LIVE FOOTER CLOCK
+       -------------------------------------------------- */
+    function updateFooterClock() {
+      const clockEl = document.getElementById('footerClock');
+      if (!clockEl) return;
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+      const dateStr = now.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+      clockEl.textContent = `${timeStr} | ${dateStr}`;
+    }
+
+    updateFooterClock();
+    setInterval(updateFooterClock, 1000);
+
+    /* --------------------------------------------------
+       GSAP SCROLL ANIMATIONS & SPOTLIGHT GRIDS
+       -------------------------------------------------- */
+    window.addEventListener('load', async () => {
+      gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.config({ ignoreMobileResize: true });
+
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+
+      const section = document.getElementById('steppedBlackSection');
+      const blackMaskContainer = document.getElementById('blackMaskContainer');
+
+      const DPR = () => Math.min(window.devicePixelRatio || 1, 2);
+      const raw = { x: -1e4, y: -1e4 };
+
+      function createDotGrid(canvas, cfg) {
+        if (!canvas) return { resize() {}, tick() {} };
+        const ctx = canvas.getContext('2d');
+        const cache = document.createElement('canvas');
+        const mouse = { x: -1e4, y: -1e4 }, target = { x: -1e4, y: -1e4 };
+        let w = 0, h = 0, dpr = 1, dirty = true;
+
+        function resize() {
+          const nw = canvas.clientWidth, nh = canvas.clientHeight, nd = DPR();
+          if (!nw || !nh || (nw === w && nh === h && nd === dpr)) return;
+          w = nw; h = nh; dpr = nd;
+          canvas.width = cache.width = Math.round(w * dpr);
+          canvas.height = cache.height = Math.round(h * dpr);
+          const c = cache.getContext('2d');
+          c.setTransform(dpr, 0, 0, dpr, 0, 0);
+          c.fillStyle = cfg.baseFill;
+          c.beginPath();
+          for (let x = 12; x < w; x += cfg.gap) for (let y = 12; y < h; y += cfg.gap) {
+            c.moveTo(x + 1.5, y); c.arc(x, y, 1.5, 0, Math.PI * 2);
+          }
+          c.fill();
+          dirty = true;
+        }
+
+        function draw() {
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(cache, 0, 0);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const R = cfg.radius, g = cfg.gap;
+          const i0 = Math.max(0, Math.ceil((mouse.x - R - 12) / g)), i1 = Math.floor((mouse.x + R - 12) / g);
+          const j0 = Math.max(0, Math.ceil((mouse.y - R - 12) / g)), j1 = Math.floor((mouse.y + R - 12) / g);
+          const near = [];
+          for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
+            const x = 12 + i * g, y = 12 + j * g;
+            if (x >= w || y >= h) continue;
+            const d = Math.hypot(mouse.x - x, mouse.y - y);
+            if (d < R) near.push(x, y, 1 - d / R);
+          }
+          if (!near.length) return;
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          for (let k = 0; k < near.length; k += 3) { ctx.moveTo(near[k] + 3.6, near[k + 1]); ctx.arc(near[k], near[k + 1], 3.6, 0, Math.PI * 2); }
+          ctx.fill();
+          ctx.globalCompositeOperation = 'source-over';
+          for (let k = 0; k < near.length; k += 3) {
+            const f = near[k + 2];
+            ctx.beginPath();
+            ctx.arc(near[k], near[k + 1], cfg.nearR(f), 0, Math.PI * 2);
+            ctx.fillStyle = cfg.nearFill(f);
+            ctx.fill();
+          }
+        }
+
+        function tick() {
+          if (!cfg.active()) return;
+          let tx = raw.x, ty = raw.y;
+          if (!cfg.fixed) { const r = canvas.getBoundingClientRect(); tx -= r.left; ty -= r.top; }
+          if (tx !== target.x || ty !== target.y) { target.x = tx; target.y = ty; dirty = true; }
+          if (cfg.smooth) {
+            if (mouse.x < -5000) { mouse.x = target.x; mouse.y = target.y; }
+            const dx = target.x - mouse.x, dy = target.y - mouse.y;
+            if (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) { mouse.x += dx * 0.12; mouse.y += dy * 0.12; dirty = true; }
+          } else if (mouse.x !== target.x || mouse.y !== target.y) { mouse.x = target.x; mouse.y = target.y; }
+          if (!dirty) return;
+          dirty = false; draw();
+        }
+        resize();
+        return { resize, tick };
+      }
+
+      window.addEventListener('mousemove', (e) => { raw.x = e.clientX; raw.y = e.clientY; }, { passive: true });
+
+      let revealST = null, pinST = null;
+      const heroGrid = createDotGrid(document.getElementById('hero-grid-canvas'), {
+        gap: 24, radius: 110, baseFill: '#E2DDD5', fixed: true, smooth: false,
+        nearR: () => 1.5, nearFill: f => `rgba(224, 90, 71, ${f})`,
+        active: () => !revealST || window.scrollY <= revealST.end + 2 || (pinST && window.scrollY >= pinST.end)
+      });
+      const darkGrid = createDotGrid(document.getElementById('dark-grid-canvas'), {
+        gap: 24, radius: 150, baseFill: 'rgba(255, 255, 255, 0.16)', fixed: false, smooth: true,
+        nearR: f => 1.6 + f * 1.4, nearFill: f => `rgba(255, 255, 255, ${0.16 + f * 0.55})`,
+        active: () => !revealST || (window.scrollY >= revealST.start - 5 && (!pinST || window.scrollY <= pinST.end + window.innerHeight))
+      });
+      gsap.ticker.add(() => { heroGrid.tick(); darkGrid.tick(); });
+
+      let resizeRaf = 0;
+      window.addEventListener('resize', () => {
+        cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(() => { heroGrid.resize(); darkGrid.resize(); });
+      });
+
+      // Split text for scroll highlight
+      const textContainer = document.getElementById('scrollText');
+      const lines = textContainer.querySelectorAll('.line');
+      const allChars = [];
+
+      lines.forEach(line => {
+        const originalNodes = Array.from(line.childNodes);
+        line.innerHTML = '';
+        originalNodes.forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE || node.nodeType === Node.ELEMENT_NODE) {
+            const text = node.textContent;
+            for (let i = 0; i < text.length; i++) {
+              const span = document.createElement('span');
+              span.className = 'char';
+              span.textContent = (node.nodeType === Node.TEXT_NODE && text[i] === ' ') ? '\u00A0' : text[i];
+              line.appendChild(span);
+              allChars.push(span);
+            }
+          }
+        });
+      });
+
+      let lit = -1;
+      function setLit(idx) {
+        if (idx === lit) return;
+        if (idx > lit) { for (let i = lit + 1; i <= idx; i++) allChars[i].classList.add('on'); }
+        else { for (let i = lit; i > idx; i--) allChars[i].classList.remove('on'); }
+        lit = idx;
+      }
+
+      const CLOSED = 'polygon(35% 25%, 65% 25%, 65% 35%, 82% 35%, 82% 48%, 95% 48%, 95% 100%, 5% 100%, 5% 48%, 18% 48%, 18% 35%, 35% 35%)';
+      const OPEN   = 'polygon(0% 0%, 100% 0%, 100% 0%, 100% 0%, 100% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 0% 0%, 0% 0%, 0% 0%)';
+
+      gsap.fromTo(blackMaskContainer,
+        { clipPath: CLOSED },
+        {
+          clipPath: OPEN, ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'clamp(top bottom)',
+            end: 'top top',
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+            onRefresh: (self) => { revealST = self; }
+          }
+        }
+      );
+      revealST = revealST || ScrollTrigger.getAll().slice(-1)[0];
+
+      const prog = { t: 0 };
+      const pinTl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: () => '+=' + Math.round(window.innerHeight * 1.5),
+          pin: true,
+          scrub: 0.5,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onRefresh: (self) => { pinST = self; }
+        }
+      });
+
+      pinTl.fromTo(prog, { t: 0 }, {
+        t: 1, duration: 1,
+        onUpdate: () => setLit(prog.t <= 0 ? -1 : Math.min(allChars.length - 1, Math.floor(prog.t * allChars.length)))
+      }, 0);
+
+      pinTl.to('#stickerFigma', { rotation: 12,  y: -25, duration: 1 }, 0);
+      pinTl.to('#stickerRobot', { rotation: -14, y: 20,  duration: 1 }, 0);
+
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+
+      ScrollTrigger.create({
+        trigger: '#work-section',
+        start: 'top 85%',
+        once: true,
+        onEnter: () => document.getElementById('macWindow').classList.add('opened')
+      });
+
+      window.addEventListener('pageshow', (e) => { if (e.persisted) ScrollTrigger.refresh(); });
+    });
+
+    /* --------------------------------------------------
+       PROJECT PREVIEW MODAL ("GENIE" UNFOLD)
+       -------------------------------------------------- */
+    const Genie = (() => {
+      const modal   = document.getElementById('macbookModal');
+      const mask    = document.getElementById('genieMask');
+      const win     = mask.querySelector('.macbook-window-preview');
+      const dim     = document.getElementById('genieDim');
+      const shadowG = document.getElementById('genieShadowG');
+      const edgeG   = document.getElementById('genieEdgeG');
+      const silEl   = document.getElementById('gSil');
+      const edgeEl  = document.getElementById('gEdge');
+      const bodyEl  = win.querySelector('.macbook-content-body');
+      const titleEl = document.getElementById('modalTitle');
+      const subEl   = document.getElementById('modalSubtitle');
+      const imgEl   = document.getElementById('modalCoverImg');
+      const urlEl   = document.getElementById('modalUrlBar');
+
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const CLOSED = "path('M 0 0 Z')";
+      const gen = { p: 0 };
+      const m = { w: 0, h: 0, px: 0, py: 0 };
+      let lastPt = null, isOpen = false, animating = false, token = 0;
+
+      const cl = (t) => Math.min(1, Math.max(0, t));
+      const io = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+      const f  = (n) => n.toFixed(2);
+
+      document.addEventListener('pointerdown', (e) => { lastPt = { x: e.clientX, y: e.clientY }; }, { capture: true, passive: true });
+
+      function measure() {
+        const r = mask.getBoundingClientRect();
+        m.w = r.width; m.h = r.height;
+        const cy = lastPt ? lastPt.y - r.top : m.h;
+        m.px = m.w;
+        m.py = Math.min(m.h, Math.max(m.h * 0.55, cy));
+        win.style.transformOrigin = m.px + 'px ' + m.py + 'px';
+        shadowG.setAttribute('transform', 'translate(' + f(r.left - 6) + ' ' + f(r.top + 12) + ')');
+        edgeG.setAttribute('transform', 'translate(' + f(r.left) + ' ' + f(r.top) + ')');
+      }
+
+      function shape(p) {
+        const { w, h, px, py } = m;
+        const tr = io(cl(p / 0.50)), tl = io(cl((p - 0.08) / 0.62)),
+              br = io(cl((p - 0.30) / 0.70)), bl = io(cl((p - 0.18) / 0.82));
+        const pt = (fx, fy, t) => [px + (fx - px) * t, py + (fy - py) * t];
+        const TR = pt(w, 0, tr), TL = pt(0, 0, tl), BR = pt(w, h, br), BL = pt(0, h, bl);
+
+        const wob = Math.sin(Math.PI * p);
+        const dy  = BL[1] - TL[1];
+        const c1  = [BL[0] + w * 0.16 * wob, BL[1] - dy * (0.30 + 0.12 * wob)];
+        const c2  = [TL[0] - w * 0.12 * wob, TL[1] + dy * (0.30 + 0.12 * wob)];
+        const bc  = [(BR[0] + BL[0]) / 2, (BR[1] + BL[1]) / 2 - h * 0.05 * wob];
+
+        const edge = 'M' + f(BL[0]) + ' ' + f(BL[1]) + ' C' + f(c1[0]) + ' ' + f(c1[1]) + ' ' + f(c2[0]) + ' ' + f(c2[1]) + ' ' + f(TL[0]) + ' ' + f(TL[1]);
+        const sil  = 'M' + f(TL[0]) + ' ' + f(TL[1]) + ' L' + f(TR[0]) + ' ' + f(TR[1]) + ' L' + f(BR[0]) + ' ' + f(BR[1]) +
+                     ' Q' + f(bc[0]) + ' ' + f(bc[1]) + ' ' + f(BL[0]) + ' ' + f(BL[1]) +
+                     ' C' + f(c1[0]) + ' ' + f(c1[1]) + ' ' + f(c2[0]) + ' ' + f(c2[1]) + ' ' + f(TL[0]) + ' ' + f(TL[1]) + ' Z';
+        return { sil, edge };
+      }
+
+      function setAnimating(on) {
+        if (on === animating) return;
+        animating = on;
+        mask.classList.toggle('is-animating', on);
+      }
+
+      function render() {
+        const p = gen.p;
+        if (p <= 0) {
+          mask.style.clipPath = CLOSED;
+          win.style.transform = '';
+          dim.style.opacity = 0;
+          edgeEl.style.opacity = 0;
+          return;
+        }
+        const { sil, edge } = shape(p);
+        silEl.setAttribute('d', sil);
+        edgeEl.setAttribute('d', edge);
+        dim.style.opacity = Math.min(1, p * 1.4);
+        edgeEl.style.opacity = Math.min(1, p * 8, (1 - p) * 3.5);
+
+        if (p >= 1) {
+          mask.style.clipPath = 'none';
+          win.style.transform = 'none';
+          setAnimating(false);
+          return;
+        }
+        setAnimating(true);
+        mask.style.clipPath = "path('" + sil + "')";
+        const k = Math.pow(1 - p, 2.5);
+        win.style.transform = 'translate3d(' + f(48 * k) + 'px,0,0) scale(' + (1 - 0.04 * k).toFixed(4) + ') skewY(' + f(1.5 * k) + 'deg)';
+      }
+
+      const tween = gsap.to(gen, {
+        p: 1, duration: reduce ? 0.35 : 1.0, ease: 'power3.out', paused: true,
+        onUpdate: render,
+        onReverseComplete() {
+          modal.classList.remove('active');
+          isOpen = false;
+          setAnimating(false);
+          render();
+        }
+      });
+
+      function fill(title, subtitle, imgSrc, url) {
+        titleEl.textContent = title;
+        subEl.textContent = subtitle;
+        urlEl.textContent = url;
+        if (imgEl.getAttribute('src') !== imgSrc) imgEl.src = imgSrc;
+      }
+
+      async function open(title, subtitle, imgSrc, url) {
+        const my = ++token;
+
+        if (isOpen) {
+          gsap.killTweensOf(bodyEl);
+          gsap.to(bodyEl, { opacity: 0, duration: 0.12, ease: 'power1.in', onComplete() {
+            fill(title, subtitle, imgSrc, url);
+            gsap.to(bodyEl, { opacity: 1, duration: 0.25, ease: 'power1.out' });
+          }});
+          if (tween.reversed()) tween.timeScale(1).play();
+          return;
+        }
+
+        fill(title, subtitle, imgSrc, url);
+        if (imgEl.decode) {
+          try { await Promise.race([imgEl.decode(), new Promise((r) => setTimeout(r, 250))]); } catch (e) {}
+        }
+        if (my !== token) return;
+
+        gsap.set(bodyEl, { opacity: 1 });
+        measure();
+        isOpen = true;
+        gen.p = 0; render();
+        modal.classList.add('active');
+        tween.timeScale(1).play(0);
+      }
+
+      function close() {
+        token++;
+        if (!isOpen) return;
+        tween.timeScale(reduce ? 1 : 1.3).reverse();
+      }
+
+      let rr = 0;
+      window.addEventListener('resize', () => {
+        if (!isOpen) return;
+        cancelAnimationFrame(rr);
+        rr = requestAnimationFrame(() => { measure(); render(); });
+      });
+
+      return { open, close };
+    })();
+
+    function openProjectPreview(title, subtitle, imgSrc, url) { Genie.open(title, subtitle, imgSrc, url); }
+    function closeProjectPreview() { Genie.close(); }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectPreview();
+    });
+
+    function switchTab(tabKey, element) {
+      document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+      element.classList.add('active');
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + tabKey).classList.add('active');
+      document.getElementById('topbarTitle').textContent = 'Nirbhava | ' + tabKey.charAt(0).toUpperCase() + tabKey.slice(1);
+    }
+  </script>
+
+</body>
+</html>
