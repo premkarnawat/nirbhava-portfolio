@@ -939,7 +939,25 @@
     }
     .resume-meta-cell:last-child { border-right: none; }
     .resume-meta-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-orange); }
-    .resume-meta-value { font-size: 0.92rem; font-weight: 700; color: var(--text-main); margin-top: 0.25rem; }
+    .resume-meta-value { font-size: 0.92rem; font-weight: 700; color: var(--text-main); margin-top: 0.25rem; word-break: break-word; }
+    .resume-meta-value a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; }
+    .resume-meta-value a:hover { color: var(--accent-orange); border-bottom-color: var(--accent-orange); }
+
+    .resume-sublabel {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-orange);
+      margin-bottom: 0.45rem;
+    }
+
+    @media print {
+      #hero-grid-canvas, .opening-overlay, header, footer, .resume-actions { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .subpage-wrap { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .resume-card, .resume-meta-strip { box-shadow: none !important; break-inside: avoid; }
+    }
 
     .resume-body-grid {
       display: grid;
@@ -2010,10 +2028,11 @@
     <div class="subpage-wrap">
       <div class="resume-top-banner">
         <div>
-          <div class="resume-kicker">the design record</div>
-          <h1 class="resume-main-title">RESUME</h1>
+          <div class="resume-kicker">UX Researcher | UI/UX Designer</div>
+          <h1 class="resume-main-title">NIRBHAVA SAWANT</h1>
+          <div class="resume-sublabel">Professional Summary</div>
           <p class="resume-summary-text">
-            Product designer focused on user experience design, early concept planning, ideation, user flows, and interactive prototyping. Third-year design student at DYPIU with hands-on freelance UI/UX and graphic design experience across digital products and campaigns.
+            B.Des UI/UX Design student with a strong foundation in UX research, user-centered design, information architecture, interaction design, and usability evaluation. Experienced in conducting qualitative and secondary research, analyzing user behavior, identifying pain points, and translating insights into user flows, wireframes, prototypes, and practical digital solutions. Skilled in user interviews, surveys, competitive analysis, persona development, journey mapping, usability testing, website design, and design iteration. Interested in creating accessible, evidence-based digital experiences through structured research, collaboration, and problem-solving.
           </p>
         </div>
 
@@ -2025,119 +2044,247 @@
 
       <div class="resume-meta-strip">
         <div class="resume-meta-cell">
-          <div class="resume-meta-label">Name</div>
-          <div class="resume-meta-value">Nirbhava Sawant</div>
+          <div class="resume-meta-label">Location</div>
+          <div class="resume-meta-value">Pune, Maharashtra</div>
         </div>
         <div class="resume-meta-cell">
-          <div class="resume-meta-label">Role Focus</div>
-          <div class="resume-meta-value">Product Designer (UX & Concept)</div>
+          <div class="resume-meta-label">Email</div>
+          <div class="resume-meta-value"><a href="mailto:nirbhava.design016@gmail.com">nirbhava.design016@gmail.com</a></div>
         </div>
         <div class="resume-meta-cell">
-          <div class="resume-meta-label">Based In</div>
-          <div class="resume-meta-value">Satara / Pune, India</div>
+          <div class="resume-meta-label">LinkedIn</div>
+          <div class="resume-meta-value"><a href="https://www.linkedin.com/in/nirbhava-creates" target="_blank" rel="noopener noreferrer">www.linkedin.com/in/nirbhava-creates</a></div>
         </div>
       </div>
 
       <div class="resume-body-grid">
-        <!-- Left Column: Experience -->
+        <!-- Left Column: Projects & Experience -->
         <div>
-          <h2 class="resume-section-heading"><span>01</span> Experience & Training</h2>
+          <h2 class="resume-section-heading"><span>01</span> Selected Research &amp; Design Projects</h2>
 
           <div class="resume-card">
             <div class="resume-role-header">
               <div>
-                <div class="resume-org">Freelance Product, UI/UX & Graphic Designer</div>
-                <div class="resume-role-sub">Independent Client & Case Study Work</div>
+                <div class="resume-org">FinLit Youth — Financial Literacy Platform</div>
+                <div class="resume-role-sub">UX Research &amp; Product Design</div>
               </div>
-              <span class="resume-period">Ongoing</span>
             </div>
             <ul class="resume-bullets">
-              <li>Plan product concepts, user flows, information architecture, and interactive prototypes for web and mobile workflows.</li>
-              <li>Design multi-role operational flows, shared cart/group ordering experiences, and visual case studies.</li>
-              <li>Create posters, brochures, social media visuals, and brand assets tailored to client and cultural initiatives.</li>
+              <li>Conducted qualitative research to understand financial literacy challenges among users aged 15–25.</li>
+              <li>Identified pain points related to payments, loans, financial terminology, and money management.</li>
+              <li>Synthesized findings into user needs, problem statements, and product requirements.</li>
+              <li>Designed user flows and learning experiences based on behavioral insights.</li>
+              <li>Supported iterative design through research, prototyping, testing, and refinement.</li>
             </ul>
           </div>
 
           <div class="resume-card">
             <div class="resume-role-header">
               <div>
-                <div class="resume-org">Idealocean Technologies</div>
-                <div class="resume-role-sub">Graphic Designer · Satara</div>
+                <div class="resume-org">Event Accommodation Software</div>
+                <div class="resume-role-sub">UX Research &amp; Product Design</div>
               </div>
-              <span class="resume-period">2024</span>
             </div>
             <ul class="resume-bullets">
-              <li>Designed digital and print promotional creatives including social media posts, web banners, posters, and display materials.</li>
-              <li>Collaborated with team members to deliver consistent visual assets across commercial and local campaigns.</li>
+              <li>Researched challenges faced by event organizers and attendees when finding and managing accommodation.</li>
+              <li>Identified requirements related to availability, location, pricing, booking coordination, and accommodation preferences.</li>
+              <li>Conducted competitive analysis of accommodation and event-booking platforms to identify usability gaps.</li>
+              <li>Developed user journeys, information architecture, and user flows for event-based accommodation planning.</li>
+              <li>Created wireframes and interactive prototypes to simplify discovery, comparison, and booking.</li>
             </ul>
           </div>
 
           <div class="resume-card">
             <div class="resume-role-header">
               <div>
-                <div class="resume-org">Future Interns</div>
-                <div class="resume-role-sub">UI/UX Design Intern</div>
+                <div class="resume-org">Zomato Group Ordering — Problem-Solving Project</div>
+                <div class="resume-role-sub">UX Research &amp; Product Design</div>
               </div>
-              <span class="resume-period">Internship</span>
             </div>
             <ul class="resume-bullets">
-              <li>Completed structured UI/UX design tasks covering user journeys, wireframes, and interactive interface prototypes.</li>
-              <li>Iterated on design feedback and usability considerations to strengthen end-to-end product presentation.</li>
+              <li>Investigated challenges users face when coordinating group food orders on Zomato.</li>
+              <li>Identified pain points involving menu sharing, individual preferences, payment splitting, order coordination, and tracking.</li>
+              <li>Mapped the group-ordering journey to understand user behavior and collaboration needs.</li>
+              <li>Proposed user-centered solutions to reduce coordination effort and improve group participation.</li>
+              <li>Developed user flows, wireframes, and interface concepts based on research insights.</li>
+            </ul>
+          </div>
+
+          <div class="resume-card">
+            <div class="resume-role-header">
+              <div>
+                <div class="resume-org">NestMate — PG / Hostel / Co-living Platform</div>
+                <div class="resume-role-sub">User Research &amp; UX Design</div>
+              </div>
+            </div>
+            <ul class="resume-bullets">
+              <li>Researched accommodation-search challenges faced by students and young professionals.</li>
+              <li>Identified user requirements related to location, pricing, facilities, safety, and living preferences.</li>
+              <li>Conducted competitor and feature analysis to inform product direction.</li>
+              <li>Developed user journeys and information architecture for the platform.</li>
+              <li>Translated research findings into interface, feature, and content decisions.</li>
+            </ul>
+          </div>
+
+          <h2 class="resume-section-heading" style="margin-top:1.75rem;"><span>02</span> Design &amp; Research Experience</h2>
+
+          <div class="resume-card">
+            <div class="resume-role-header">
+              <div>
+                <div class="resume-org">UI/UX Designer Intern</div>
+                <div class="resume-role-sub">Brtiwise Technologies</div>
+              </div>
+              <span class="resume-period">May 2026 – August 2026</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Designed user interfaces and website experiences aligned with user needs, business goals, and project requirements.</li>
+              <li>Created wireframes, high-fidelity visual designs, and interactive prototypes using Figma.</li>
+              <li>Contributed to website design projects with a focus on navigation, layout, visual hierarchy, accessibility, and usability.</li>
+              <li>Collaborated with team members to incorporate feedback and refine design solutions.</li>
+              <li>Supported user-centered design processes through research, ideation, prototyping, and iteration.</li>
+            </ul>
+          </div>
+
+          <div class="resume-card">
+            <div class="resume-role-header">
+              <div>
+                <div class="resume-org">Academic UX Research &amp; Design Projects</div>
+                <div class="resume-role-sub">D.Y. Patil International University</div>
+              </div>
+              <span class="resume-period">Pune 2027</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Completed multiple research-driven design projects as part of the B.Des UI/UX curriculum.</li>
+              <li>Conducted primary and secondary research to understand users, contexts, and problem spaces.</li>
+              <li>Synthesized observations and findings into actionable design insights.</li>
+              <li>Created personas, user journeys, information architectures, user flows, wireframes, and prototypes.</li>
+              <li>Collaborated with peers during research, ideation, design, and evaluation stages.</li>
+              <li>Presented research findings, design rationale, and project outcomes through structured documentation and presentations.</li>
+            </ul>
+          </div>
+
+          <h2 class="resume-section-heading" style="margin-top:1.75rem;"><span>03</span> Additional Experience</h2>
+
+          <div class="resume-card">
+            <div class="resume-role-header">
+              <div>
+                <div class="resume-org">Freelance Website Design &amp; Social Media Handling</div>
+              </div>
+            </div>
+            <ul class="resume-bullets">
+              <li>Designed websites and digital interfaces based on client requirements, brand goals, and target audience needs.</li>
+              <li>Created layouts, visual concepts, and user-friendly website experiences.</li>
+              <li>Managed social media content and supported content planning for digital platforms.</li>
+              <li>Developed content strategies based on audience characteristics and communication objectives.</li>
+              <li>Used research and observation to identify effective content formats, messaging approaches, and visual styles.</li>
+              <li>Coordinated with clients to clarify requirements, incorporate feedback, and deliver design solutions.</li>
             </ul>
           </div>
         </div>
 
-        <!-- Right Column: Skills, Tools & Education -->
+        <!-- Right Column: Education, Skills, Certification, Core Strengths & Languages -->
         <div>
-          <h2 class="resume-section-heading"><span>02</span> Capabilities & Tools</h2>
-
-          <div class="resume-card">
-            <div class="resume-org" style="font-size:1rem;">UX & Concept Planning</div>
-            <div class="pill-group">
-              <span class="skill-pill">UX Design</span>
-              <span class="skill-pill">Concept Planning</span>
-              <span class="skill-pill">Ideation</span>
-              <span class="skill-pill">User Flows</span>
-              <span class="skill-pill">Information Architecture</span>
-              <span class="skill-pill">Interactive Prototyping</span>
-            </div>
-          </div>
-
-          <div class="resume-card">
-            <div class="resume-org" style="font-size:1rem;">Design & Frontend Tools</div>
-            <div class="pill-group">
-              <span class="skill-pill green-pill">Figma</span>
-              <span class="skill-pill green-pill">Framer</span>
-              <span class="skill-pill green-pill">Adobe Creative Suite</span>
-              <span class="skill-pill">HTML & CSS</span>
-              <span class="skill-pill">Tailwind</span>
-              <span class="skill-pill">React & JavaScript</span>
-              <span class="skill-pill">Google Stitch</span>
-              <span class="skill-pill">Claude</span>
-            </div>
-          </div>
-
-          <h2 class="resume-section-heading" style="margin-top:1.5rem;"><span>03</span> Education & Credentials</h2>
+          <h2 class="resume-section-heading"><span>04</span> Education</h2>
 
           <div class="resume-card">
             <div class="resume-role-header">
               <div>
-                <div class="resume-org">D.Y. Patil International University (DYPIU)</div>
-                <div class="resume-role-sub">B.Des / Undergraduate Design Student (3rd Year) · Pune</div>
+                <div class="resume-org">Bachelor of Design (B.Des) — UI/UX Design</div>
+                <div class="resume-role-sub">D.Y. Patil International University, Pune</div>
               </div>
-              <span class="resume-period">3rd Year</span>
+              <span class="resume-period">Expected Graduation: May 2027</span>
             </div>
-            <p class="resume-summary-text" style="font-size:0.84rem;">
-              Building a strong foundation in product design, user experience thinking, prototyping, and visual craft.
-            </p>
+            <div class="resume-sublabel" style="margin-top:0.85rem;">Relevant Coursework</div>
+            <div class="pill-group">
+              <span class="skill-pill">UX Research &amp; Methodology</span>
+              <span class="skill-pill">User-Centered Design</span>
+              <span class="skill-pill">Information Architecture</span>
+              <span class="skill-pill">Design Thinking</span>
+              <span class="skill-pill">Interaction Design</span>
+              <span class="skill-pill">UX Writing</span>
+              <span class="skill-pill">Grids &amp; Layout</span>
+              <span class="skill-pill">Advanced Typography</span>
+              <span class="skill-pill">Motion Design &amp; Graphics</span>
+              <span class="skill-pill">Design Entrepreneurship</span>
+            </div>
+          </div>
+
+          <h2 class="resume-section-heading" style="margin-top:1.75rem;"><span>05</span> UX Research &amp; Design Skills</h2>
+
+          <div class="resume-card">
+            <div class="resume-org" style="font-size:1rem;">Research Methods</div>
+            <div class="pill-group">
+              <span class="skill-pill">User Interviews</span>
+              <span class="skill-pill">User Surveys</span>
+              <span class="skill-pill">Qualitative Research</span>
+              <span class="skill-pill">Secondary Research</span>
+              <span class="skill-pill">Competitive Analysis</span>
+              <span class="skill-pill">User Persona Development</span>
+              <span class="skill-pill">User Journey Mapping</span>
+              <span class="skill-pill">Usability Testing</span>
+              <span class="skill-pill">User Behavior Analysis</span>
+              <span class="skill-pill">Pain Point Identification</span>
+            </div>
           </div>
 
           <div class="resume-card">
-            <div class="resume-org" style="font-size:1rem;">Certifications</div>
-            <ul class="resume-bullets" style="margin-top:0.6rem;">
-              <li>Google UX Design Certificate</li>
-              <li>Bharatnatyam Visharad Poorna (2022)</li>
-            </ul>
+            <div class="resume-org" style="font-size:1rem;">UX Design</div>
+            <div class="pill-group">
+              <span class="skill-pill">Design Thinking</span>
+              <span class="skill-pill">Information Architecture</span>
+              <span class="skill-pill">User Flows</span>
+              <span class="skill-pill">Affinity Mapping</span>
+              <span class="skill-pill">Problem Definition</span>
+              <span class="skill-pill">Ideation</span>
+              <span class="skill-pill">Wireframing</span>
+              <span class="skill-pill">Prototyping</span>
+              <span class="skill-pill">Interaction Design</span>
+              <span class="skill-pill">Usability-Focused Design</span>
+            </div>
+          </div>
+
+          <div class="resume-card">
+            <div class="resume-org" style="font-size:1rem;">Tools</div>
+            <div class="pill-group">
+              <span class="skill-pill green-pill">Figma</span>
+              <span class="skill-pill green-pill">Canva</span>
+              <span class="skill-pill green-pill">Framer</span>
+              <span class="skill-pill green-pill">Miro / FigJam</span>
+            </div>
+          </div>
+
+          <h2 class="resume-section-heading" style="margin-top:1.75rem;"><span>06</span> Certification</h2>
+
+          <div class="resume-card">
+            <div class="resume-org" style="font-size:1rem;">Writing is Designing: UX Content &amp; Interface Strategy</div>
+            <div class="resume-role-sub">Coursera</div>
+          </div>
+
+          <h2 class="resume-section-heading" style="margin-top:1.75rem;"><span>07</span> Core Strengths</h2>
+
+          <div class="resume-card">
+            <div class="pill-group" style="margin-top:0;">
+              <span class="skill-pill">Research &amp; Analytical Thinking</span>
+              <span class="skill-pill">User Empathy</span>
+              <span class="skill-pill">Problem Solving</span>
+              <span class="skill-pill">Critical Thinking</span>
+              <span class="skill-pill">Attention to Detail</span>
+              <span class="skill-pill">Information Organization</span>
+              <span class="skill-pill">Documentation</span>
+              <span class="skill-pill">Presentation &amp; Communication</span>
+              <span class="skill-pill">Visual Thinking</span>
+              <span class="skill-pill">Cross-functional Collaboration</span>
+            </div>
+          </div>
+
+          <h2 class="resume-section-heading" style="margin-top:1.75rem;"><span>08</span> Languages</h2>
+
+          <div class="resume-card">
+            <div class="pill-group" style="margin-top:0;">
+              <span class="skill-pill green-pill">English</span>
+              <span class="skill-pill green-pill">Marathi</span>
+              <span class="skill-pill green-pill">Hindi</span>
+            </div>
           </div>
         </div>
       </div>
